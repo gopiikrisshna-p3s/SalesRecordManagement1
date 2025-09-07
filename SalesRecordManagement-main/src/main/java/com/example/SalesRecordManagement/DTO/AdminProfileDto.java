@@ -1,0 +1,33 @@
+package com.example.SalesRecordManagement.DTO;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Size;
+import lombok.Builder;
+import lombok.Data;
+
+import java.time.LocalDate;
+
+@Data
+@Builder
+public class AdminProfileDto {
+
+    @NotBlank(message = "Name is required")
+    @Size(min = 2, max = 50, message = "Name must be between 2 and 50 characters")
+    private String name;
+
+    @NotBlank(message = "Email is required")
+    @Email(message = "Email must be valid")
+    private String email;
+
+    @NotBlank(message = "Phone number is required")
+    private String phone; // no validation as requested
+
+    @NotBlank(message = "Address is required")
+    @Size(max = 255, message = "Address cannot exceed 255 characters")
+    private String address;
+
+    @Past(message = "Date of birth must be in the past")
+    private LocalDate dateOfBirth;
+}
